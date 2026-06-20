@@ -27,6 +27,7 @@ class ProductModel(models.Model):
     price = models.FloatField(null=True)
     description = models.TextField(null=True)
     image = models.ImageField(upload_to='media/products', null=True)
+    time = models.DateTimeField(auto_now=True, null=True)
 
     def __str__(self):
         return self.name

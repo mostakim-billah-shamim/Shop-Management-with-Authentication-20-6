@@ -1,0 +1,52 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+Add Product
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="container mb-5">
+    <h1>Add Product Here</h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Select Category</label>
+            <select name="category" class="form-control" required>
+                <option disabled selected>--select Category--</option>
+                
+                {% for i in data %}
+                    <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}                  
+                                  
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input name="name" type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input name="price" type="number" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" ></textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Image</label>
+            <input name="image" type="file" class="form-control">
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-success" type="submit">Add</button>
+            <span class="fw-bold">Back to Dashboard <a href="{% url 'dashboard' %}">Dashboard</a></span>
+        </div>
+    </form>
+</div>
+    
+{% endblock body %}
+    
+    

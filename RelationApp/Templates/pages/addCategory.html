@@ -1,0 +1,30 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+Add Category
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="container mb-5">
+    <h1>Add Category</h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <input name="name" type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-success" type="submit">Add</button>
+            <span class="fw-bold">Back to Dashboard  <a href="{% url 'dashboard' %}">Dashboard</a></span>
+        </div>
+    </form>
+</div>
+    
+{% endblock body %}
+    
+    

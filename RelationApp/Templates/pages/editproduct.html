@@ -1,0 +1,60 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+Update Product
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="container mb-5">
+    <h1>Update Product</h1>
+
+    <form action="" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label class="form-label">Select Category</label>
+            <select name="category" class="form-control" required>
+                <option disabled selected>--select Category--</option>
+                
+                {% for i in cdata %}
+                    <option value="{{i.id}}">{{i.name}}</option>
+                {% endfor %}                  
+                                  
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Product Name</label>
+            <input value="{{data.name}}" name="name" type="text" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Price</label>
+            <input value="{{data.price}}" name="price" type="number" class="form-control">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Description</label>
+            <textarea name="description" class="form-control" >{{data.description}}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Image</label><br>            
+            {% if data.image %}
+            <img src="{{data.image.url}}" height="200px" width="150px" class="img-thumbnail" alt="photo"><br>
+            <span><a href="{{data.image.url}}">View Image</a></span><br>
+            {% else %}
+            <span class="text-muted">No photo uploaded</span><br>            
+            {% endif %}
+                
+            <label class="form-label">Update Image</label>
+            <input name="image" type="File" class="form-control">
+        </div>
+        <div class="mb-3">
+            <button class="btn btn-primary" type="submit">Update</button>
+            <span class="text-primary">Back to Dashboard <a href="{% url 'dashboard' %}">Dashboard</a></span>
+        </div>
+    </form>
+</div>
+    
+{% endblock body %}
+    
+    
