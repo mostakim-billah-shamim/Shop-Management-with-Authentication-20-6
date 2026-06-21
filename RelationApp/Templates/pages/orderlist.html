@@ -1,0 +1,74 @@
+{% extends 'base/base.html' %}
+
+
+{% block title %}
+Order List
+{% endblock title %}
+
+
+{% block body %}
+
+<div class="container mb-5 text-center">
+    <h1 class="text-primary">Order List</h1>
+    <table class="table align-middle" border="1">
+        <thead>
+            <tr>                
+                <th>Order ID</th>
+                <th>Name</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Description</th>
+                <th>Ordered At</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+       
+            {% for i in data %}
+     
+            <tr>
+                
+                <td>{{i.id}}</td>
+                <td>{{i.product.name}}</td>
+                <td>
+                    
+                    {% if i.product.image %}
+                        <img src="{{i.product.image.url}}" class="img-thumbnail" width="150px" height="200px" alt="Photo"><br>
+                        <a href="{{i.product.image.url}}" target="_blank">View Photo</a>
+                    {% else %}
+                    <span class="text-muted small">No photo available</span>
+                    {% endif %}
+                        
+                </td>
+                <td>{{i.product.category.name}}</td>
+                <td>{{i.product.price}}</td>
+                <td>{{i.product.description}}</td>
+                <td>{{i.time|timesince}}</td>
+                <td>{{i.quantity}}</td>
+                <td>{{i.total}}</td>                
+                <td class=" text-primary">{{i.status}}</td>                
+                <td>                    
+                    <a class="btn btn-warning" href="{% url 'delorder' i.id %}">Delete</a>  
+                </td>               
+                
+            </tr>
+            {% endfor %}
+            
+                
+        </tbody>
+
+
+    </table>
+
+
+    
+</div>
+    
+{% endblock body %}
+    
+    

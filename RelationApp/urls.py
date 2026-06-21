@@ -14,4 +14,9 @@ urlpatterns = [
     path('add-products/', addProductPage, name='addProduct'),
     path('edit-product/<str:id>/', ProductEditPage, name='editproduct'),
     path('del-product/<str:id>/', ProductDeletePage, name='delproduct'),
+
+
+    path('view-order/<str:id>/', viewProductPage, name='vieworder'),
+    path('order-list/', OrderlistPage, name='orderlist'),
+    path('order-del/<str:id>/', OrderDeletePage, name='delorder'),
 ]

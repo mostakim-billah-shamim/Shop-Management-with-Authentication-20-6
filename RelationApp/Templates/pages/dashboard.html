@@ -48,11 +48,11 @@ Available Products
                 <td>
                     
                     {% if request.user.user_type == 'admin' %}
-                    <a class="btn btn-success" href="">Order</a>
+                    <a class="btn btn-success" href="{% url 'vieworder' i.id %}">Order</a>
                     <a class="btn btn-warning" href="{% url 'editproduct' i.id %}">Edit</a>
                     <a class="btn btn-danger" href="{% url 'delproduct' i.id %}">Delete</a>
                     {% else %}
-                    <a class="btn btn-success" href="">Order</a>                        
+                    <a class="btn btn-success" href="{% url 'vieworder' i.id %}">Order</a>                        
                     {% endif %}                        
                     
                 </td>

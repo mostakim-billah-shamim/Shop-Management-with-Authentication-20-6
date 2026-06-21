@@ -33,7 +33,22 @@ class ProductModel(models.Model):
         return self.name
 
 
+class OrderModel(models.Model):
+    status=[
+        ('pending', 'Pending'),
+        ('processing', 'Processing'),
+        ('completed', 'Completed'),
+    ]
+    user = models.ForeignKey(UserModel, on_delete=models.CASCADE, null=True)
+    product = models.ForeignKey(ProductModel, on_delete=models.CASCADE, null=True)
+    total = models.FloatField(null=True)
+    status= models.CharField(max_length=120, choices=status, null=True)
+    quantity=models.IntegerField(null=True)
+    time= models.DateTimeField(auto_now=True, null=True)
 
+    def __str__(self):
+        return f"{self.product.name} ordered by {self.user.username}"
+    
 
 
 

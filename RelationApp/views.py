@@ -60,7 +60,7 @@ def LogoutPage(request):
 #--------------------------------Product Section --------------------------
 
 
-
+@login_required
 def addCategoryPage(request):
     if request.method == 'POST':
         name= request.POST.get('name')
@@ -77,7 +77,7 @@ def addCategoryPage(request):
 
 
 
-
+@login_required
 def addProductPage(request):
     data= CategoryModel.objects.all()
     if request.method == 'POST':
@@ -102,7 +102,7 @@ def addProductPage(request):
 
 
 
-
+@login_required
 def ProductEditPage(request,id):
     data= ProductModel.objects.get(id=id)
     if request.method == 'POST':
@@ -120,16 +120,44 @@ def ProductEditPage(request,id):
     cont={'data':data, 'cdata': cdata}
     return render(request, 'pages/editproduct.html', cont)
 
+
 def ProductDeletePage(request,id):
     ProductModel.objects.get(id=id).delete()
     return redirect('dashboard')
 
 
 
+# -----------------ORder Section--------------------
+@login_required
+def viewProductPage(request,id):
+    pdata = ProductModel.objects.get(id=id)
+    if request.method == "POST":
+        quantity = int(request.POST.get('quantity'))
+        
+        total= pdata.price*quantity
+
+        OrderModel.objects.create(
+            user=request.user,
+            product=pdata,
+            quantity=quantity,
+            status='pending',
+            total=total
+        )
+        return redirect('orderlist')
+    cont={'data':pdata}
+    return render(request, 'pages/viewProduct.html', cont)
+
+@login_required
+def OrderlistPage(request):
+    Odata = OrderModel.objects.filter(user=request.user)
+    cont={'data': Odata}
+    return render(request, 'pages/orderlist.html', cont)
 
 
 
-
+def OrderDeletePage(request,id):
+    OrderModel.objects.get(id=id).delete()
+    return redirect('orderlist')
 
 
 # Create your views here.
